@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTune - Smart Music</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🎵 GeoTune
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="music.html">Music</a>
+            <a href="location.html">Locations</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+
+        <button class="login-btn">
+            onclick="window.location.href='login.html'">
+            Login
+        </button>
+
+    </nav>
+
+
+    <!-- Hero -->
+    <main>
+
+        <section class="hero">
+
+            <h1>
+                Music That Knows
+                <span>Your Location</span>
+            </h1>
+
+            <p>
+                GeoTune automatically changes your music
+                based on your location, activity and preferences.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" onclick="detectLocation()">
+                    📍 Detect My Location
+                </button>
+
+                <<button class="secondary-btn" onclick="window.location.href='music.html'">
+    🎵 Explore Music
+</button>
+
+            </div>
+
+            <div id="locationStatus">
+                Location not detected
+            </div>
+
+        </section>
+
+
+        <!-- Music Player -->
+        <section class="music-player">
+
+            <h2>🎵 GeoTune Music Player</h2>
+
+            <div class="player-card">
+
+                <div class="album-icon">
+                    🎵
+                </div>
+
+                <h3 id="songTitle">
+                    Gym Workout Song
+                </h3>
+
+                <p id="songArtist">
+                    GeoTune Playlist
+                </p>
+
+                <audio id="audioPlayer" controls>
+
+                    <source
+                        src="music/gym_song.mp3"
+                        type="audio/mpeg">
+
+                    Your browser does not support audio.
+
+                </audio>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+        <section class="features">
+
+            <h2>How GeoTune Works</h2>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+
+                    <div class="icon">📍</div>
+
+                    <h3>Location Detection</h3>
+
+                    <p>
+                        Detect your current location using GPS.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="icon">🎯</div>
+
+                    <h3>Smart Zones</h3>
+
+                    <p>
+                        Create music zones for Gym, College
+                        and Home.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="icon">🎵</div>
+
+                    <h3>Automatic Music</h3>
+
+                    <p>
+                        Play music according to your location
+                        and activity.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Example -->
+        <section class="example">
+
+            <h2>Experience GeoTune</h2>
+
+            <div class="example-container">
+
+                <div class="zone">
+
+                    <span>🏋️</span>
+
+                    <h3>Gym Zone</h3>
+
+                    <p>
+                        Workout Playlist
+                    </p>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="zone">
+
+                    <span>🏠</span>
+
+                    <h3>Home Zone</h3>
+
+                    <p>
+                        Relaxing Playlist
+                    </p>
+
+                </div>
+
+            </div>
+            <div class="location-link">
+    <button class="primary-btn" onclick="window.location.href='locations.html'">
+        📍 Explore All Locations
+    </button>
+</div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 GeoTune | Smart & Safe Location-Based Music Automation
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

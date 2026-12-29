@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTune - Login</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎵 GeoTune
+        </div>
+
+        <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="music.html">Music</a>
+    <a href="locations.html">Locations</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="activity.html">Activity</a>
+    <a href="about.html">About</a>
+</div>
+
+        <button class="login-btn">
+            Login
+        </button>
+
+    </nav>
+
+
+    <!-- Login Section -->
+
+    <main>
+
+        <section class="login-page">
+
+            <div class="login-card">
+
+                <div class="login-logo">
+                    🎵
+                </div>
+
+                <h1>
+                    Welcome to GeoTune
+                </h1>
+
+                <p>
+                    Login to personalize your music experience.
+                </p>
+
+
+                <form onsubmit="loginUser(event)">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+
+                    <button type="submit"
+                            class="login-submit">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+
+                <p class="register-text">
+
+                    Don't have an account?
+
+                    <a href="#"
+                       onclick="showRegister()">
+
+                        Register
+
+                    </a>
+
+                </p>
+
+                <div id="loginMessage"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 GeoTune |
+            Smart & Safe Location-Based Music Automation
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

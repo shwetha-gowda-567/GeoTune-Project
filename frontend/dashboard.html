@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTune - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎵 GeoTune
+        </div>
+
+        <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="music.html">Music</a>
+    <a href="locations.html">Locations</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="activity.html">Activity</a>
+    <a href="about.html">About</a>
+</div>
+
+        <button class="login-btn"
+                onclick="window.location.href='login.html'">
+
+            Login
+
+        </button>
+
+    </nav>
+
+
+    <!-- Dashboard -->
+
+    <main>
+
+        <section class="dashboard">
+
+            <div class="dashboard-heading">
+
+                <h1>
+                    Welcome to GeoTune 👋
+                </h1>
+
+                <p>
+                    Manage your location-based music experience.
+                </p>
+
+            </div>
+
+
+            <!-- Status Cards -->
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        📍
+                    </div>
+
+                    <h3>
+                        Current Location
+                    </h3>
+
+                    <p id="dashboardLocation">
+                        Location not detected
+                    </p>
+
+                    <button onclick="detectDashboardLocation()">
+                        Detect Location
+                    </button>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Active Zone
+                    </h3>
+
+                    <p id="activeZone">
+                        No zone detected
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        🎵
+                    </div>
+
+                    <h3>
+                        Current Music
+                    </h3>
+
+                    <p>
+                        Workout Playlist
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        ⚙️
+                    </div>
+
+                    <h3>
+                        Automation
+                    </h3>
+
+                    <p>
+                        Automation Enabled
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Current Activity -->
+
+            <section class="dashboard-section">
+
+                <h2>
+                    🎵 Current Music Activity
+                </h2>
+
+                <div class="activity-card">
+
+                    <div class="activity-icon">
+                        🎶
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Gym Workout Playlist
+                        </h3>
+
+                        <p>
+                            Automatically selected for
+                            your current location.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+
+            <section class="dashboard-section">
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+                <div class="quick-actions">
+
+                    <button onclick="window.location.href='music.html'">
+                        🎵 Explore Music
+                    </button>
+
+                    <button onclick="window.location.href='locations.html'">
+                        📍 Manage Locations
+                    </button>
+
+                    <button onclick="window.location.href='activity.html'">
+                        ❤️ Favorites
+                    </button>
+
+                    <button onclick="window.location.href='activity.html'">
+                        🕒 Listening History
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Automation Rules -->
+
+            <section class="dashboard-section">
+
+                <h2>
+                    ⚙️ Automation Status
+                </h2>
+
+                <div class="automation-card">
+
+                    <div>
+                        <strong>
+                            Location-Based Music
+                        </strong>
+
+                        <p>
+                            Change music when entering a zone
+                        </p>
+                    </div>
+
+                    <span class="enabled">
+                        ON
+                    </span>
+
+                </div>
+
+
+                <div class="automation-card">
+
+                    <div>
+                        <strong>
+                            Activity Mode
+                        </strong>
+
+                        <p>
+                            Adjust music according to activity
+                        </p>
+                    </div>
+
+                    <span class="enabled">
+                        ON
+                    </span>
+
+                </div>
+
+
+                <div class="automation-card">
+
+                    <div>
+                        <strong>
+                            Smart Notifications
+                        </strong>
+
+                        <p>
+                            Notify when entering or leaving zones
+                        </p>
+
+                    </div>
+
+                    <span class="disabled">
+                        OFF
+                    </span>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 GeoTune |
+            Smart & Safe Location-Based Music Automation
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

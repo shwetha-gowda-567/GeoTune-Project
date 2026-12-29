@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTune - Weather</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🎵 GeoTune
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+            <a href="music.html">Music</a>
+            <a href="locations.html">Locations</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="activity.html">Activity</a>
+            <a href="weather.html">Weather</a>
+            <a href="about.html">About</a>
+
+        </div>
+
+        <button class="login-btn"
+                onclick="window.location.href='login.html'">
+            Login
+        </button>
+
+    </nav>
+
+
+    <!-- Weather Page -->
+    <main>
+
+        <section class="weather-page">
+
+            <h1>🌦️ Weather-Based Music</h1>
+
+            <p class="weather-description">
+                GeoTune can use weather conditions to provide
+                suitable music for your current environment.
+            </p>
+
+
+            <!-- Current Weather -->
+            <div class="weather-card">
+
+                <div class="weather-icon">
+                    ☀️
+                </div>
+
+                <div class="weather-info">
+
+                    <h2>Current Weather</h2>
+
+                    <p>
+                        Location:
+                        <strong id="weatherLocation">
+                            Detecting location...
+                        </strong>
+                    </p>
+
+                    <p>
+                        Condition:
+                        <strong id="weatherCondition">
+                            Sunny
+                        </strong>
+                    </p>
+
+                    <p>
+                        Temperature:
+                        <strong id="weatherTemperature">
+                            28°C
+                        </strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Music Recommendation -->
+            <div class="weather-recommendation">
+
+                <h2>🎵 Recommended Music</h2>
+
+                <div class="recommended-song">
+
+                    <span class="song-icon">
+                        🎧
+                    </span>
+
+                    <div>
+
+                        <h3 id="weatherSong">
+                            Relaxing Music
+                        </h3>
+
+                        <p id="weatherReason">
+                            Suitable music for the current weather
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button class="primary-btn"
+                        onclick="playWeatherMusic()">
+                    ▶ Play Recommended Music
+                </button>
+
+            </div>
+
+
+            <!-- Weather Types -->
+            <div class="weather-types">
+
+                <h2>Weather Music Rules</h2>
+
+                <div class="weather-rule-container">
+
+                    <div class="weather-rule">
+                        ☀️
+                        <h3>Sunny</h3>
+                        <p>Energetic and happy music</p>
+                    </div>
+
+                    <div class="weather-rule">
+                        🌧️
+                        <h3>Rainy</h3>
+                        <p>Calm and relaxing music</p>
+                    </div>
+
+                    <div class="weather-rule">
+                        ☁️
+                        <h3>Cloudy</h3>
+                        <p>Soft and peaceful music</p>
+                    </div>
+
+                    <div class="weather-rule">
+                        ⛈️
+                        <h3>Stormy</h3>
+                        <p>Low-energy background music</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 GeoTune |
+            Smart & Safe Location-Based Music Automation
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

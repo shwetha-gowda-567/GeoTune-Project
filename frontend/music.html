@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTune - Music</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎵 GeoTune
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="music.html">
+                Music
+            </a>
+
+            <a href="locations.html">
+                Locations
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+            <a href="activity.html">
+                Activity
+            </a>
+            <a href="about.html">
+                About
+            </a>
+
+        </div>
+
+        <button class="play-btn" 
+        onclick="playSong('Gym Workout Song', 'Workout Playlist')">
+            ▶
+
+                    
+        </button>
+
+    </nav>
+
+
+
+    <!-- Music Page -->
+
+    <main>
+
+        <section class="music-page">
+            <div id="activeZoneMessage" class="active-zone-message">
+    📍 No active location zone
+</div>
+<!-- Current Location -->
+
+<div class="location-detection">
+
+    <button onclick="detectLocation()">
+        📍 Detect My Location
+    </button>
+
+    <p id="locationStatus">
+        📍 Location not detected yet.
+    </p>
+
+</div>
+
+            <h1>
+                🎵 Explore Music
+            </h1>
+
+            <p class="music-description">
+                Choose music based on your activity and location.
+            </p>
+
+
+            <!-- Search -->
+
+            <div class="music-search">
+
+                <input
+                    type="text"
+                    id="searchMusic"
+                    placeholder="Search songs or artists..."
+                >
+
+                <button onclick="searchSongs()">
+                    🔍 Search
+                </button>
+
+            </div>
+
+
+
+            <!-- Categories -->
+
+            <div class="categories">
+
+    <button onclick="filterCategory('Workout')">
+        🏋️ Workout
+    </button>
+
+    <button onclick="filterCategory('Study')">
+        📚 Study
+    </button>
+
+    <button onclick="filterCategory('Relax')">
+        🏠 Relax
+    </button>
+
+    <button onclick="filterCategory('Driving')">
+        🚗 Driving
+    </button>
+
+    <button onclick="filterCategory('All')">
+        🎵 All
+    </button>
+
+</div>
+
+
+            <!-- Song List -->
+
+            <div class="song-list" id="songList">
+
+    <!-- Workout -->
+    <div class="song-card">
+
+        <div class="song-icon">🎵</div>
+
+        <div class="song-info">
+            <h3>Gym Workout Song</h3>
+            <p>Workout Playlist</p>
+        </div>
+
+        <button class="play-btn"
+            onclick="playSong('Gym Workout Song','Workout Playlist','music/gym_song.mp3')">
+            ▶
+        </button>
+
+        <button class="favourite-btn"
+            onclick="addFavourite('Gym Workout Song','Workout Playlist')">
+            ❤️
+        </button>
+
+    </div>
+
+
+    <!-- Study -->
+    <div class="song-card">
+
+        <div class="song-icon">🎧</div>
+
+        <div class="song-info">
+            <h3>Study Focus</h3>
+            <p>Study Playlist</p>
+        </div>
+
+        <button class="play-btn"
+            onclick="playSong('Study Focus','Study Playlist','music/study_song.mp3')">
+            ▶
+        </button>
+
+        <button class="favourite-btn"
+            onclick="addFavourite('Study Focus','Study Playlist')">
+            ❤️
+        </button>
+
+    </div>
+
+
+    <!-- Relax -->
+    <div class="song-card">
+
+        <div class="song-icon">🎶</div>
+
+        <div class="song-info">
+            <h3>Relaxing Music</h3>
+            <p>Relax Playlist</p>
+        </div>
+
+        <button class="play-btn"
+            onclick="playSong('Relaxing Music','Relax Playlist','music/relax_song.mp3')">
+            ▶
+        </button>
+
+        <button class="favourite-btn"
+            onclick="addFavourite('Relaxing Music','Relax Playlist')">
+            ❤️
+        </button>
+
+    </div>
+
+
+    <!-- Driving -->
+    <div class="song-card">
+
+        <div class="song-icon">🚗</div>
+
+        <div class="song-info">
+            <h3>Safe Driving Music</h3>
+            <p>Driving Playlist</p>
+        </div>
+
+        <button class="play-btn"
+            onclick="playSong('Safe Driving Music','Driving Playlist','music/driving_song.mp3')">
+            ▶
+        </button>
+
+        <button class="favourite-btn"
+            onclick="addFavourite('Safe Driving Music','Driving Playlist')">
+            ❤️
+        </button>
+
+    </div>
+
+</div>
+
+
+
+        <!-- Current Player -->
+
+        <section class="current-player">
+
+            <h2>
+                🎵 Now Playing
+            </h2>
+
+            <h3 id="currentSong">
+                No song selected
+            </h3>
+
+            <p id="currentArtist">
+                Select a song to play
+            </p>
+
+            <audio id="musicPlayer" controls>
+    <source src="music/gym_song.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+        </section>
+
+    </main>
+
+
+
+    
+
+    
+    <!-- Weather & Mood Section -->
+<section class="smart-context">
+
+    <h2>🌦️ Smart Music</h2>
+
+    <!-- Weather -->
+    <div class="context-card">
+        <h3>🌦️ Weather</h3>
+
+        <p>
+            Weather:
+            <span id="weatherStatus">Not detected</span>
+        </p>
+
+        <p>
+            Temperature:
+            <span id="temperature">--</span> °C
+        </p>
+
+        <button id="weatherBtn">
+            Detect Weather
+        </button>
+    </div>
+
+    <!-- Mood -->
+    <div class="context-card">
+        <h3>😊 Select Your Mood</h3>
+
+        <select id="moodSelect">
+            <option value="">Select Mood</option>
+            <option value="happy">😊 Happy</option>
+            <option value="relaxed">😌 Relaxed</option>
+            <option value="sad">😢 Sad</option>
+            <option value="sleepy">😴 Sleepy</option>
+            <option value="energetic">💪 Energetic</option>
+            <option value="focus">📚 Focus</option>
+        </select>
+
+        <button onclick="applyMood()">
+            Apply Mood
+        </button>
+
+        <p id="moodResult"></p>
+    </div>
+
+    <!-- Recommendation -->
+<div class="context-card">
+    <h3>🎧 Smart Recommendation</h3>
+
+    <p id="recommendation">
+        Select your mood and detect weather.
+    </p>
+
+    <button onclick="playSmartRecommendation()">
+        ▶️ Play Recommended Music
+    </button>
+    <button onclick="playWeatherRecommendation()">
+    🌦️ Play Weather Music
+</button>
+    <p id="smartContextStatus">
+    🌦️ Smart context is ready.
+</p>
+<p id="contextSummary">
+    📊 Smart context: Waiting for information...
+</p>
+</div>
+
+<section class="ytmusic-section">
+    <h2>Search Music</h2>
+    <p>Search Kannada, Hindi, Tamil, Telugu and English songs.</p>
+
+    <div class="music-search">
+        <input
+            type="text"
+            id="ytMusicSearch"
+            placeholder="Search songs or artists..."
+        >
+
+        <button onclick="searchYTMusic()">
+            Search
+        </button>
+    </div>
+
+    <p id="ytMusicStatus"></p>
+
+    <div id="ytMusicResults"></div>
+</section>
+
+
+</section>
+ <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 GeoTune |
+            Smart & Safe Location-Based Music Automation
+        </p>
+
+    </footer>
+
+<script src="js/javascript.js"></script>
+
+
+</body>
+
+</html>

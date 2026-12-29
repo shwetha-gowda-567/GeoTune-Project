@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTune - Locations</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎵 GeoTune
+        </div>
+
+        <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="music.html">Music</a>
+    <a href="locations.html">Locations</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="activity.html">Activity</a>
+    <a href="about.html">About</a>
+</div>
+
+        <button class="login-btn">
+            Login
+        </button>
+
+    </nav>
+
+
+
+    <!-- Locations -->
+
+    <main>
+
+        <section class="locations-page">
+
+            <h1>
+                📍 My Music Zones
+            </h1>
+
+            <p class="location-description">
+                Create and manage locations where GeoTune
+                can automatically change your music.
+            </p>
+
+
+            <!-- Detect Location -->
+
+            <div class="location-detect">
+
+                <button onclick="detectLocation()">
+    📍 Detect My Current Location
+</button>
+
+<p id="locationStatus">
+    📍 Location not detected yet.
+</p>
+                <!-- Background Location Monitoring -->
+<div class="monitoring-card">
+
+    <h3>📍 Background Location Monitoring</h3>
+
+    <p id="monitoringStatus">
+        Location monitoring is currently OFF.
+    </p>
+
+   <button id="monitoringBtn" onclick="toggleBatteryOptimizedMonitoring()"></button>
+        ▶️ Start Location Monitoring
+    </button>
+
+    <p id="batteryStatus">
+        🔋 Battery optimization: Ready
+    </p>
+    <p id="zoneMonitoringStatus">
+    📍 GeoTune zone: Not detected
+</p>
+
+</div>
+
+
+
+            <!-- Zone Cards -->
+
+            <div class="zones-container">
+
+
+                <div class="location-card">
+
+    <div class="location-icon">
+        🏋️
+    </div>
+
+    <h3>Gym Zone</h3>
+
+    <p>Workout music will play in this zone.</p>
+
+    <div class="zone-status">
+        <span>●</span> Ready
+    </div>
+
+    <button
+        class="primary-btn"
+        onclick="activateZone('Gym')">
+        🎵 Activate Gym Music
+    </button>
+
+</div>
+                <div class="location-card">
+
+                    <div class="location-icon">
+                        🏠
+                    </div>
+
+                    <h2>
+                        Home
+                    </h2>
+
+                    <p>
+                        Relaxing Playlist
+                    </p>
+
+                    <span class="zone-status">
+                        Active Zone
+                    </span>
+
+                </div>
+
+
+
+                <div class="location-card">
+
+                    <div class="location-icon">
+                        🎓
+                    </div>
+
+                    <h2>
+                        College
+                    </h2>
+
+                    <p>
+                        Study Playlist
+                    </p>
+
+                    <span class="zone-status">
+                        Active Zone
+                    </span>
+
+                </div>
+
+
+
+                <!-- Add Zone -->
+
+                <div class="location-card add-zone">
+
+                    <div class="location-icon">
+                        ➕
+                    </div>
+
+                    <h2>
+                        Add New Zone
+                    </h2>
+
+                    <p>
+                        Create a new music location
+                    </p>
+
+                    <button class="secondary-btn"
+                            onclick="addZone()">
+
+                        Add Location
+
+                    </button>
+
+                </div>
+
+
+            </div>
+            <div class="location-dashboard-link">
+    <button class="primary-btn" onclick="window.location.href='dashboard.html'">
+        📊 View Dashboard
+    </button>
+</div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 GeoTune |
+            Smart & Safe Location-Based Music Automation
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+    <script src="js/battery-optimization.js"></script>
+
+</body>
+
+</html>

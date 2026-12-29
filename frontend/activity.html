@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTune - Activity</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎵 GeoTune
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="music.html">Music</a>
+
+            <a href="locations.html">Locations</a>
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="activity.html">Activity</a>
+
+            <a href="about.html">About</a>
+
+        </div>
+
+        <button class="login-btn"
+                onclick="window.location.href='login.html'">
+
+            Login
+
+        </button>
+
+    </nav>
+
+
+    <!-- Activity Page -->
+
+    <main>
+
+        <section class="activity-page">
+
+            <h1>
+                ❤️ My Music Activity
+            </h1>
+
+            <p class="activity-description">
+
+                Manage your favourite songs and view your
+                recent listening history.
+
+            </p>
+
+
+            <!-- Favourites -->
+
+            <section class="activity-section">
+
+                <h2>
+                    ❤️ Favourite Songs
+                </h2>
+
+                <div class="favourite-list"
+                     id="favouriteList">
+
+                    <!-- Songs will be loaded by JavaScript -->
+
+                </div>
+
+            </section>
+
+
+            <!-- Listening History -->
+
+            <section class="activity-section">
+
+                <h2>
+                    🕒 Recent Listening Activity
+                </h2>
+
+                <div class="history-list"
+                     id="historyList">
+
+                    <p>
+                        Loading listening history...
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Clear History -->
+
+            <div class="clear-history">
+
+                <button onclick="clearHistory()">
+
+                    Clear Listening History
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            © 2026 GeoTune |
+
+            Smart & Safe Location-Based Music Automation
+
+        </p>
+
+    </footer>
+
+
+    <!-- Existing JavaScript -->
+
+    <script src="js/javascript.js"></script>
+
+
+    <!-- Django Activity History -->
+
+    <script>
+
+        // =========================================
+        // Load Activity History from Django
+        // =========================================
+
+        function loadBackendActivityHistory() {
+
+            const historyList =
+                document.getElementById("historyList");
+
+
+            if (!historyList) {
+
+                return;
+
+            }
+
+
+            historyList.innerHTML =
+                "<p>Loading listening history...</p>";
+
+
+            fetch(
+                "http://127.0.0.1:8000/api/activity/history/"
+            )
+
+            .then(function(response) {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Backend returned status " +
+                        response.status
+                    );
+
+                }
+
+                return response.json();
+
+            })
+
+            .then(function(data) {
+
+                console.log(
+                    "Django activity history:",
+                    data
+                );
+
+
+                if (
+                    !data.success ||
+                    !data.activities ||
+                    data.activities.length === 0
+                ) {
+
+                    historyList.innerHTML =
+                        "<p>No listening activity found.</p>";
+
+                    return;
+
+                }
+
+
+                historyList.innerHTML = "";
+
+
+                data.activities.forEach(
+                    function(activity) {
+
+                        const activityCard =
+                            document.createElement("div");
+
+
+                        activityCard.className =
+                            "history-card";
+
+
+                        const playedDate =
+                            new Date(
+                                activity.played_at
+                            );
+
+
+                        const formattedDate =
+                            playedDate.toLocaleString();
+
+
+                        activityCard.innerHTML =
+
+                            "<h3>🎵 " +
+                            activity.song +
+                            "</h3>" +
+
+                            "<p>👤 Artist: " +
+                            activity.artist +
+                            "</p>" +
+
+                            "<p>🎼 Genre: " +
+                            activity.genre +
+                            "</p>" +
+
+                            "<p>📍 Zone: " +
+                            (
+                                activity.zone ||
+                                "Unknown"
+                            ) +
+                            "</p>" +
+
+                            "<p>🕒 Played: " +
+                            formattedDate +
+                            "</p>";
+
+
+                        historyList.appendChild(
+                            activityCard
+                        );
+
+                    }
+                );
+
+            })
+
+            .catch(function(error) {
+
+                console.error(
+                    "Activity history error:",
+                    error
+                );
+
+
+                historyList.innerHTML =
+
+                    "<p>⚠️ Unable to connect to GeoTune backend.</p>";
+
+            });
+
+        }
+
+
+        // =========================================
+        // Load when Activity page opens
+        // =========================================
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                loadBackendActivityHistory();
+
+            }
+        );
+
+    </script>
+
+<script>
+function loadActivityHistory() {
+
+    fetch("http://127.0.0.1:8000/api/activity/history/")
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+
+            console.log("Activity history:", data);
+
+            if (!data.success) {
+                console.error("Activity history failed.");
+                return;
+            }
+
+            const activityContainer =
+                document.getElementById("activityList");
+
+            if (!activityContainer) {
+                console.error(
+                    "activityList element not found."
+                );
+                return;
+            }
+
+            activityContainer.innerHTML = "";
+
+            if (data.activities.length === 0) {
+
+                activityContainer.innerHTML =
+                    "<p>No listening activity yet.</p>";
+
+                return;
+            }
+
+            data.activities.forEach(function(activity) {
+
+                const item =
+                    document.createElement("div");
+
+                item.className = "activity-item";
+
+                item.innerHTML = `
+                    <h3>🎵 ${activity.song}</h3>
+                    <p>👤 Artist: ${activity.artist}</p>
+                    <p>🎼 Genre: ${activity.genre}</p>
+                    <p>📍 Zone: ${activity.zone || "Unknown"}</p>
+                    <p>🕒 Played: ${new Date(activity.played_at).toLocaleString()}</p>
+                `;
+
+                activityContainer.appendChild(item);
+            });
+        })
+        .catch(function(error) {
+
+            console.error(
+                "Activity connection error:",
+                error
+            );
+
+        });
+}
+
+loadActivityHistory();
+</script>
+</body>
+
+</html>
